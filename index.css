@@ -368,6 +368,13 @@ h4,
   gap: 0.5rem;
 }
 
+.link-card h4 {
+  margin-bottom: 1rem;
+  color: #fd79cd;
+
+}
+
+
 .last-grid {
   display: flex;
   justify-content: space-between;
