@@ -377,25 +377,32 @@ h4,
   padding-bottom:var(--section-gap)
 }
 
+
+
+
+
+
+
+
+
+
 /* ---------- Mobile Layout (600px and below) ---------- */
 
 @media (max-width: 600px) {
-  .ham-button {
-  display: block;
-}
+  .header-right .ham-button {
+    display: block;
+  }
 
-.hero-cont {
-  padding-top: 2rem;
-}
+  .header-center,
+  .contact-button {
+    display: none;
+  }
 
+  .hero-cont {
+    padding-top: 5.5rem;
+    margin-bottom: 3rem;
+  }
 
-.header-center {
-  display: none;
-}
-
-.contact-button {
-  display: none;
-}
   .team-cont {
     aspect-ratio: auto;
   }
@@ -417,16 +424,17 @@ h4,
 
   .footer {
     padding: 0 1.5rem;
-    margin-top:0
+    margin-top: 0;
   }
 
   .footer > div {
     padding: 2.5rem 0;
+    width: 100%;
   }
 
   .footer-links-grid {
     grid-template-columns: 1fr;
-    gap:5rem
+    gap: 3rem;
   }
 
   .footer-links-grid > div:empty {
@@ -434,11 +442,17 @@ h4,
   }
 
   .link-grid {
-
     flex-direction: column;
+    align-items: center;
     gap: 2rem;
     text-align: center;
+  }
 
+  .last-grid {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
   }
 }
 
