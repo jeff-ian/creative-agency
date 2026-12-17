@@ -61,6 +61,42 @@ svg {
   width: 1.5rem;
 }
 
+.header-right {
+  display: flex;
+  align-items: center;
+
+}
+
+.header-right .ham-button {
+  width:1.5rem;
+  color:#0000FF;
+  border:none;
+  background-color: transparent;
+  padding:0;
+  
+}
+
+.ham-button {
+  display: none;
+}
+
+.logo {
+  width: clamp(60px, 10vw, 100px);
+  height:auto
+}
+
+.footer-logo-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+} 
+
+.footer-logo {
+  width: clamp(200px, 30vw, 400px);
+  height:auto;
+  
+}
+
 a {
   text-decoration: none;
   color: inherit;
@@ -344,6 +380,14 @@ h4,
 /* ---------- Mobile Layout (600px and below) ---------- */
 
 @media (max-width: 600px) {
+  .ham-button {
+  display: block;
+}
+
+
+.contact-button {
+  display: none;
+}
   .team-cont {
     aspect-ratio: auto;
   }
