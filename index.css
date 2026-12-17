@@ -385,6 +385,10 @@ h4,
 }
 
 
+.header-center {
+  display: none;
+}
+
 .contact-button {
   display: none;
 }
@@ -426,6 +430,8 @@ h4,
   .link-grid {
     flex-direction: column;
     gap: 2rem;
+    align-items: center;
+
   }
 }
 
