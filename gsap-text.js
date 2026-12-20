@@ -1,24 +1,58 @@
-// gsap-text.js
-gsap.registerPlugin(SplitText);
+gsap.registerPlugin(SplitText, ScrollTrigger);
 
-function animateByClass(className = "gsap-text") {
-  const els = Array.from(document.querySelectorAll(`.${className}`));
-  if (!els.length) return;
+// === KNOBS (edit these) ===
+const KNOBS = {
+  triggerAt: "top 88%", // when scroll fires (lower % = earlier, higher % = deeper)
+  heroEdge: 0.95,       // viewport fraction treated as already on-screen at load
+  travel: 110,          // intensity: how far words travel (%)
+  duration: 0.4,       // how long the reveal takes (seconds)
+  stagger: 0.01,        // delay between words (seconds)
+  ease: "power3.out",   // curve shape
+};
+// ===========================
 
-  const splits = els.map((el) =>
-    SplitText.create(el, { type: "words", mask: "words", aria: "auto" })
-  );
+function playReveal(el) {
+  const split = SplitText.create(el, {
+    type: "words",
+    mask: "words",
+    aria: "auto",
+  });
 
-  return gsap.from(
-    splits.flatMap((s) => s.words),
+  // Unhide on the exact same tick the words are parked off-screen
+  gsap.set(el, { visibility: "visible" });
+
+  gsap.fromTo(
+    split.words,
+    { yPercent: KNOBS.travel },
     {
-      yPercent: 110,
-      duration: 0.4,
-      ease: "power3.out",
-      stagger: 0.025,
-      onComplete: () => splits.forEach((s) => s.revert()),
+      yPercent: 0,
+      duration: KNOBS.duration,
+      stagger: KNOBS.stagger,
+      ease: KNOBS.ease,
+      clearProps: "transform",
     }
   );
 }
 
-window.addEventListener("DOMContentLoaded", () => animateByClass("gsap-text"));
+document.fonts.ready.then(() => {
+  const els = gsap.utils.toArray(".gsap-text");
+
+  els.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    const inHero = rect.top < window.innerHeight * KNOBS.heroEdge && rect.bottom > 0;
+
+    if (inHero) {
+      playReveal(el);
+      return;
+    }
+
+    ScrollTrigger.create({
+      trigger: el,
+      start: KNOBS.triggerAt,
+      once: true,
+      onEnter: () => playReveal(el),
+    });
+  });
+
+  ScrollTrigger.refresh();
+});
