@@ -32,7 +32,9 @@ body {
 }
 
 .project-txt-card {
-    gap:1rem
+    gap:1rem;
+    display: flex;
+    flex-direction: column;
 }
 
 .project-name {
@@ -92,7 +94,9 @@ body {
 /* Tablet (2 columns): stagger the right column instead */
 @media (max-width: 1024px) {
   .projects-cont {
-    grid-template-columns: repeat(2, minmax(0, var(--card-max)));
+    display: flex;
+    flex-direction: column;
+    
     padding-block: 48px;
     gap:2rem
 
