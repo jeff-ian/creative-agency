@@ -13,18 +13,106 @@
 .projects-cont {
     position: relative;
     border:1px solid black;
-     aspect-ratio: 1 / 2;
+     aspect-ratio: 1 / 1.5;
     width:100%;
 
 }
 
-.project-card {
-    width:30%;
-    height:620px;
-    background-color: white;
-    display:flex;
-    flex-direction: column;
-    align-items:center;
-    text-align: center; 
+
+.image-card {
+    width:400px;
+
+}
+
+.project-txt-card {
+    gap:1rem
+}
+
+.project-name {
+    font-size: 1.5rem;
+}
+
+.project-skills {
+    font-size:1.5rem;
+    font-weight: 500;
+} 
+
+.p2 {
     
 }
+
+.projects-cont {
+  /* Tuning knobs */
+  --mid-lift: -28px;       /* desktop middle column offset */
+  --center-lift: -52px;    /* desktop center card (.p5) extra lift */
+  --tablet-lift: -24px;    /* tablet right column offset */
+  --card-max: 410px;
+  --grid-gap: clamp(16px, 2.5vw, 32px);
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, var(--card-max)));
+  justify-content: center;
+  align-items: start;
+  gap: var(--grid-gap);
+  width: 100%;
+  padding: 64px 16px;
+  border: 1px solid black;
+  box-sizing: border-box;
+}
+
+.project-card {
+  width: 100%;
+  height: 600px;
+  max-width: var(--card-max);
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+  transform: translateY(var(--y-offset, 0px));
+}
+
+/* Desktop (3 columns): middle column lifted */
+.p2,
+.p8 {
+  --y-offset: var(--mid-lift);
+}
+
+.p5 {
+  --y-offset: var(--center-lift);
+}
+
+/* Tablet (2 columns): stagger the right column instead */
+@media (max-width: 1024px) {
+  .projects-cont {
+    grid-template-columns: repeat(2, minmax(0, var(--card-max)));
+    padding-block: 48px;
+  }
+
+  /* Clear desktop 3-column offsets */
+  .p2,
+  .p5,
+  .p8 {
+    --y-offset: 0px;
+  }
+
+  /* Lift every even card (right column) */
+  .projects-cont > :nth-child(2n) {
+    --y-offset: var(--tablet-lift);
+  }
+}
+
+/* Mobile (1 column): flatten all offsets */
+@media (max-width: 640px) {
+  .projects-cont {
+    grid-template-columns: minmax(0, var(--card-max));
+    padding-block: 24px;
+  }
+
+  .projects-cont > :nth-child(2n) {
+    --y-offset: 0px;
+  }
+}
+
+
