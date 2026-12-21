@@ -13,15 +13,16 @@
 .projects-cont {
     position: relative;
     border:1px solid black;
-     aspect-ratio: 1 / 1.5;
+    aspect-ratio: 1 / 1.5;
     width:100%;
+
 
 }
 
 
 .image-card {
     width:400px;
-
+    max-height:70%;
 }
 
 .project-txt-card {
@@ -36,10 +37,6 @@
     font-size:1.5rem;
     font-weight: 500;
 } 
-
-.p2 {
-    
-}
 
 .projects-cont {
   /* Tuning knobs */
@@ -56,7 +53,6 @@
   gap: var(--grid-gap);
   width: 100%;
   padding: 64px 16px;
-  border: 1px solid black;
   box-sizing: border-box;
 }
 
@@ -71,6 +67,9 @@
   text-align: center;
   box-sizing: border-box;
   transform: translateY(var(--y-offset, 0px));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 /* Desktop (3 columns): middle column lifted */
