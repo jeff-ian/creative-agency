@@ -92,7 +92,7 @@ body {
   --y-offset: var(--center-lift);
 }
 
-.footer {margin-top: 0;}
+.work-footer {margin-top: 0;}
 
 
 /* Tablet (2 columns): stagger the right column instead */

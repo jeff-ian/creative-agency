@@ -16,7 +16,7 @@
   --font-sans: 'Roboto', sans-serif;
 
   /* Font sizes */
-  --fs-hero: clamp(3rem, 9vw, 8rem);
+  --fs-hero: clamp(1.75rem, 5vw, 8rem);
   --fs-h2: clamp(2.5rem, 8vw, 6rem);
   --fs-h3: clamp(2rem, 5vw, 4rem);
   --fs-h4: clamp(1rem, 1.5vw, 1.2rem);
