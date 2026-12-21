@@ -15,17 +15,20 @@ body {
 
 .projects-cont {
     position: relative;
-    border:1px solid black;
     aspect-ratio: 1 / 1.5;
     width:100%;
 
 
 }
 
+.image-card img {
+  height: 100%;
+}
+
 
 .image-card {
-    width:400px;
-    max-height:70%;
+    max-width:400px;
+    height:70%;
 }
 
 .project-txt-card {
@@ -37,7 +40,7 @@ body {
 }
 
 .project-skills {
-    font-size:1.5rem;
+    font-size:clamp(1rem, 2.5vw, 1.5rem);
     font-weight: 500;
 } 
 
@@ -73,6 +76,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  padding-block: 1rem;
 }
 
 /* Desktop (3 columns): middle column lifted */
@@ -110,8 +114,9 @@ body {
 /* Mobile (1 column): flatten all offsets */
 @media (max-width: 640px) {
   .projects-cont {
-    grid-template-columns: minmax(0, var(--card-max));
-    padding-block: 24px;
+    display: flex;
+    flex-direction: column;
+    gap:2rem
   }
 
   .projects-cont > :nth-child(2n) {
