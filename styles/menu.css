@@ -1,0 +1,79 @@
+/* ---------- Mobile Phone Menu ---------- */
+
+.phone-menu {
+  
+  display: none;
+  opacity: 0;
+}
+
+.phone-menu.visible {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  background-color: var(--btn-blue, #0000FF);
+  color: var(--text-light, #FFFFFF);
+  font-family: var(--font-sans, sans-serif);
+}
+
+.phone-menu-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem;
+}
+
+.phone-menu-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+}
+
+.phone-menu .menu-btn,
+.phone-menu a {
+  display: inline-block;
+  padding: 0.65rem 0.8rem;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: var(--text-light, #FFFFFF);
+  font: inherit;
+  font-size: 2rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.phone-menu-close-btn {
+  background-color: transparent;
+}
+
+.menu-close-svg {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+}
+
+.ham-button {
+  display: none;
+  width: 1.5rem;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: var(--btn-blue, #0000FF);
+}
+
+@media (max-width: 600px) {
+  .header-right .ham-button {
+    display: block;
+  }
+}
