@@ -53,7 +53,6 @@ body {
   --tablet-lift: -24px;    /* tablet right column offset */
   --card-max: 410px;
   --grid-gap: clamp(16px, 2.5vw, 32px);
-
   display: grid;
   grid-template-columns: repeat(3, minmax(0, var(--card-max)));
   justify-content: center;
@@ -62,6 +61,8 @@ body {
   width: 100%;
   padding: 64px 16px;
   box-sizing: border-box;
+  border: 1px solid black;
+  height:auto
 }
 
 .project-card {
@@ -91,14 +92,16 @@ body {
   --y-offset: var(--center-lift);
 }
 
+.footer {margin-top: 0;}
+
+
 /* Tablet (2 columns): stagger the right column instead */
 @media (max-width: 1024px) {
   .projects-cont {
-    display: flex;
-    flex-direction: column;
-    
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     padding-block: 48px;
-    gap:2rem
+    gap:2rem;
 
   }
 

@@ -72,6 +72,8 @@
   color: var(--btn-blue, #0000FF);
 }
 
+.footer {margin-top: 0;}
+
 @media (max-width: 600px) {
   .header-right .ham-button {
     display: block;
