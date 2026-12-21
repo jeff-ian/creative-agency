@@ -1,3 +1,6 @@
+body {
+  color:white
+}
 .abt-hero-cont {
     display: flex;
     flex-direction: column;
