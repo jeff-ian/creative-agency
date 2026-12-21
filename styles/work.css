@@ -90,6 +90,8 @@ body {
   .projects-cont {
     grid-template-columns: repeat(2, minmax(0, var(--card-max)));
     padding-block: 48px;
+    gap:2rem
+
   }
 
   /* Clear desktop 3-column offsets */
