@@ -1,0 +1,54 @@
+main {
+  PADDING-TOP:10REM;
+  min-height:300vh;
+  border:1px solid black;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  padding-bottom:5rem;
+  padding: 0 var(--page-pad-x);
+
+
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  row-gap: 5rem;
+  width: 100%;
+  /* padding: ; */
+
+}
+
+
+.footer {
+  margin-top:0 ;
+}
+
+
+img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  /* max-height:600px; */
+  object-fit: cover;
+}
+
+.skills-header {
+  padding-bottom: 5rem;
+}
+
+.skills-text {
+  font-family: 'roboto',sans-serif;
+  font-weight: 500;
+  font-size: 3.5rem;
+}
+
+
+.sp1{border:40px solid black}
+.sp2{border:40px solid #FF8D28}
+.sp3{border:40px solid #7476F8}
+.sp4{border:40px solid #E83E3E}
+.sp5{border:40px solid black}
