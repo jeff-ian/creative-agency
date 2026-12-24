@@ -93,11 +93,11 @@ img {
 }
 
 
-.sp1{border:40px solid var(--bg-dark)}
-.sp2{border:40px solid #FF8D28}
-.sp3{border:40px solid #7476F8}
-.sp4{border:40px solid var(--accent-pink)}
-.sp5{border:40px solid black}
+.sp1 { border: clamp(1rem, 0.5rem + 2.5vw, 2.5rem) solid var(--bg-dark); }
+.sp2 { border: clamp(1rem, 0.5rem + 2.5vw, 2.5rem) solid #FF8D28; }
+.sp3 { border: clamp(1rem, 0.5rem + 2.5vw, 2.5rem) solid #7476F8; }
+.sp4 { border: clamp(1rem, 0.5rem + 2.5vw, 2.5rem) solid var(--accent-pink); }
+.sp5 { border: clamp(1rem, 0.5rem + 2.5vw, 2.5rem) solid black; }
 
 
 
