@@ -1,3 +1,33 @@
+:root {
+  /* Colors */
+  --bg-page: #E3E3E3;
+  --bg-dark: #0A0B0B;
+  --bg-light: #FFFFFF;
+  --accent-pink: #FD79CD;
+  --accent-blue: #052B77;
+  --btn-blue: #0000FF;
+  --text-dark: #000000;
+  --text-light: #FFFFFF;
+
+  /* Fonts */
+  --font-serif: 'PT Serif', serif;
+  --font-sans: 'Roboto', sans-serif;
+
+  /* Font sizes */
+  --fs-hero: clamp(1.75rem, 5vw, 8rem);
+  --fs-h2: clamp(2.5rem, 8vw, 6rem);
+  --fs-h3: clamp(2rem, 5vw, 4rem);
+  --fs-h4: clamp(1rem, 1.5vw, 1.2rem);
+  --fs-body-lg: clamp(1.1rem, 2vw, 1.5rem);
+  --fs-body: 1rem;
+  --fs-small: 0.8rem;
+
+  /* Spacing */
+  --page-pad-x: clamp(1.25rem, 4vw, 2rem);
+  --footer-pad-x: clamp(1.5rem, 6vw, 6rem);
+  --section-gap: 1rem;
+}
+
 main {
   PADDING-TOP:10REM;
   min-height:300vh;
@@ -7,8 +37,9 @@ main {
   align-items: center;
   text-align: center;
   width: 100%;
-  padding-bottom:5rem;
-  padding: 0 var(--page-pad-x);
+  padding-bottom: 5rem;
+  padding-left:var(--page-pad-x);
+  padding-right:var(--page-pad-x);
 
 
 }
@@ -32,7 +63,6 @@ img {
   width: 100%;
   max-width: 100%;
   height: auto;
-  /* max-height:600px; */
   object-fit: cover;
 }
 
@@ -40,15 +70,28 @@ img {
   padding-bottom: 5rem;
 }
 
-.skills-text {
-  font-family: 'roboto',sans-serif;
+.skills-name {
+  font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 3.5rem;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
 }
 
 
-.sp1{border:40px solid black}
+.sp1{border:40px solid var(--bg-dark)}
 .sp2{border:40px solid #FF8D28}
 .sp3{border:40px solid #7476F8}
-.sp4{border:40px solid #E83E3E}
+.sp4{border:40px solid var(--accent-pink)}
 .sp5{border:40px solid black}
+
+
+
+@media ( max-width :600px) {
+  .services-grid {
+  display: flex;
+  flex-direction:column;
+  row-gap: 2rem;
+  width: 100%;
+
+}
+
+}
