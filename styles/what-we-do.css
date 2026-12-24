@@ -89,7 +89,7 @@ img {
 }
 
 .p2 {
-  font-size: 1.2rem;
+  font-size:clamp(0.95rem, 0.85rem + 0.4vw, 1.2rem)
 }
 
 
