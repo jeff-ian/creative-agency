@@ -394,6 +394,16 @@ p {
   color: var(--text-light);
 }
 
+/* Contact button: underline only when active/on the Contact page, never on hover */
+.contact-button[data-scribble].is-hovered .header-scribble path {
+  stroke-dashoffset: 1;
+}
+
+.contact-button[data-scribble].is-active .header-scribble path,
+.contact-button[data-scribble][aria-current="page"] .header-scribble path {
+  stroke-dashoffset: 0;
+}
+
 /* ---------- Responsive (600px and below) ---------- */
 
 @media (max-width: 600px) {
