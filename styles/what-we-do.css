@@ -70,7 +70,8 @@ img {
   display: flex;
   flex-direction: column;
   gap:2rem;
-  padding-bottom:5rem
+  padding-bottom:5rem;
+  align-items:center;
 }
 
 .skills-descript-grid {
@@ -90,6 +91,10 @@ img {
 
 .p2 {
   font-size:clamp(0.95rem, 0.85rem + 0.4vw, 1.2rem)
+}
+
+.wwdp {
+  max-width: 50%;
 }
 
 

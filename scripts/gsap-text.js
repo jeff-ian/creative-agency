@@ -5,8 +5,8 @@ const KNOBS = {
   triggerAt: "top 88%", // when scroll fires (lower % = earlier, higher % = deeper)
   heroEdge: 0.95,       // viewport fraction treated as already on-screen at load
   travel: 110,          // intensity: how far words travel (%)
-  duration: 0.4,       // how long the reveal takes (seconds)
-  stagger: 0.01,        // delay between words (seconds)
+  duration: 0.5,       // how long the reveal takes (seconds)
+  stagger: 0.001,        // delay between words (seconds)
   ease: "power3.out",   // curve shape
 };
 // ===========================

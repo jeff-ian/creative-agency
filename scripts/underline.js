@@ -19,19 +19,59 @@ const scribbleSVG = `
 
 const scribbleTargets = document.querySelectorAll('[data-scribble]');
 
+const normalizePath = (pathname) => {
+  let clean = pathname.replace(/\\/g, '/').replace(/\/+$/, '');
+  if (clean === '' || clean === '/') return '/index.html';
+  if (!clean.endsWith('.html')) clean += '/index.html';
+  return clean.toLowerCase();
+};
+
+const isCurrentPageLink = (target) => {
+  const link = target.matches('a[href]') ? target : target.closest('a[href]');
+  if (!link) return false;
+
+  const rawHref = link.getAttribute('href');
+  if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:')) return false;
+
+  let linkUrl;
+  try {
+    linkUrl = new URL(rawHref, window.location.href);
+  } catch {
+    return false;
+  }
+
+  return (
+    linkUrl.origin === window.location.origin &&
+    normalizePath(linkUrl.pathname) === normalizePath(window.location.pathname)
+  );
+};
+
+const ensureScribble = (target) => {
+  if (!target.querySelector('.header-scribble')) {
+    target.insertAdjacentHTML('beforeend', scribbleSVG);
+    // Force a reflow so stroke-dashoffset transitions from 1 -> 0
+    target.offsetHeight;
+  }
+};
+
 scribbleTargets.forEach((target) => {
   const trigger = target.closest('button') || target;
+  const isActive = isCurrentPageLink(target);
+
+  if (isActive) {
+    target.classList.add('is-active');
+    target.setAttribute('aria-current', 'page');
+    ensureScribble(target);
+    requestAnimationFrame(() => target.classList.add('is-hovered'));
+  }
 
   const showScribble = () => {
-    if (!target.querySelector('.header-scribble')) {
-      target.insertAdjacentHTML('beforeend', scribbleSVG);
-      // Force a browser reflow so the CSS transition plays from offset 1 -> 0
-      target.offsetHeight;
-    }
+    ensureScribble(target);
     target.classList.add('is-hovered');
   };
 
   const hideScribble = () => {
+    if (target.classList.contains('is-active')) return;
     target.classList.remove('is-hovered');
   };
 
