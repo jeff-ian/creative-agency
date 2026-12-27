@@ -159,6 +159,11 @@ h4,
   display: inline-block;
 }
 
+.footer .link-card a[data-scribble] {
+  align-self: flex-start;
+  width: fit-content;
+}
+
 [data-scribble] .header-scribble {
   position: absolute;
   left: 0;
@@ -172,6 +177,8 @@ h4,
 
 .footer [data-scribble] .header-scribble {
   color: var(--accent-pink);
+  width: 100%;
+  left: 0;
 }
 
 [data-scribble] .header-scribble path {
@@ -443,6 +450,10 @@ p {
     align-items: center;
     gap: 2rem;
     text-align: center;
+  }
+
+  .footer .link-card a[data-scribble] {
+    align-self: center;
   }
 
   .last-grid {
