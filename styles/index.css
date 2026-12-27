@@ -69,7 +69,8 @@ a {
   cursor: pointer;
 }
 
-button {
+button,
+.contact-button {
   padding: 0.65rem 0.8rem;
   border: none;
   outline: none;
@@ -78,6 +79,8 @@ button {
   font: inherit;
   cursor: pointer;
 }
+
+
 
 h1 {
   font-size: var(--fs-hero);
@@ -403,6 +406,8 @@ p {
 .contact-button[data-scribble][aria-current="page"] .header-scribble path {
   stroke-dashoffset: 0;
 }
+
+
 
 /* ---------- Responsive (600px and below) ---------- */
 
