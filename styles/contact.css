@@ -63,3 +63,15 @@
   gap:0.5rem;
   align-items: center
 }
+
+@media (max-width: 600px) {
+  .contact-grid {
+    display: flex;
+    flex-direction: column;
+    padding: 0 2rem;
+  }
+  .contact-grid > div {
+    gap:5rem
+  }
+
+}
