@@ -69,9 +69,10 @@
     display: flex;
     flex-direction: column;
     padding: 0 2rem;
+    gap:5rem
   }
   .contact-grid > div {
-    gap:5rem
+    gap:2rem
   }
 
 }  
