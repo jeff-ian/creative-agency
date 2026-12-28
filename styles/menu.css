@@ -65,16 +65,20 @@
 
 .ham-button {
   display: none;
-  width: 1.5rem;
-  padding: 0;
-  border: none;
-  background-color: transparent;
-  color: var(--btn-blue, #0000FF);
+  
 }
 
 
 @media (max-width: 600px) {
+  .header-right {
+    background-color: transparent;
+  }
   .header-right .ham-button {
+    width: 1.5rem;
+    padding: 0;
+    border: none;
+    color: var(--btn-blue, #0000FF);
     display: block;
+    background-color: inherit;
   }
 }
