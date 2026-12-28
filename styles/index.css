@@ -78,10 +78,7 @@ button {
   font: inherit;
   cursor: pointer;
   font-family: var(--font-sans);
-
 }
-
-
 
 h1 {
   font-size: var(--fs-hero);
@@ -127,7 +124,8 @@ h4,
   font-weight: 500;
 }
 
-.header-center,.header-right {
+.header-center,
+.header-right {
   display: flex;
   gap: 1rem;
   padding: 0.65rem 0.8rem;
@@ -143,7 +141,6 @@ h4,
   width: clamp(60px, 10vw, 100px);
   height: auto;
 }
-
 
 .team-btn {
   display: flex;
@@ -212,7 +209,7 @@ h4,
   right: 0;
   bottom: -4px;
   height: 2px;
-  background-color: var(--accent-blue);
+  background-color: var(--text-light);
 }
 
 /* ---------- Hero ---------- */
@@ -358,19 +355,16 @@ p {
 .footer-btn,
 .call-us-btn {
   background-color: var(--accent-pink);
-
 }
 
 .email-us-btn {
   background-color: var(--accent-blue);
-  color:white
+  color: white;
 }
 
-
 .arrow-right-btn {
-    width: 2.2rem;
-    stroke: currentColor;
-
+  width: 2.2rem;
+  stroke: currentColor;
 }
 
 .arrow-right-btn,
@@ -380,8 +374,6 @@ p {
   background-color: var(--accent-pink);
   color: var(--text-dark);
 }
-
-
 
 .footer-links-grid {
   display: grid;
@@ -428,8 +420,6 @@ p {
 .contact-button[data-scribble][aria-current="page"] .header-scribble path {
   stroke-dashoffset: 0;
 }
-
-
 
 /* ---------- Responsive (600px and below) ---------- */
 
